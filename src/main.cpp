@@ -24,8 +24,8 @@ int leftOut = 0, rightOut = 0;
 
 void initialize() {
   pros::lcd::initialize();
-  leftDrive.set_current_limit_all(1800);
-  rightDrive.set_current_limit_all(1800);
+  leftDrive.set_current_limit_all(1500);
+  rightDrive.set_current_limit_all(1500);
 }
 
 void disabled() {}
@@ -33,7 +33,6 @@ void disabled() {}
 void competition_initialize() {}
 
 void autonomous() {}
-
 
 void opcontrol() {
   lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
@@ -49,18 +48,10 @@ void opcontrol() {
       lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
       lift.move(-127);
     } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-      lift.move(-70);
+      lift.move(-50);
       pros::delay(300);
       lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
       lift.brake();
-      /*       const auto startTime = pros::millis();
-            while (lift.get_torque() < 0.3 && pros::millis() - startTime < 1000)
-         { pros::delay(20);
-            }
-            claw.move(-127);
-            lift.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
-            lift.brake(); */
-      // mlift.move_relative(1000, 127);
     } else {
       lift.brake();
     }
